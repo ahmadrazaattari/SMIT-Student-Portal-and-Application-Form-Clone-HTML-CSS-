@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani SMIT Student Portal & Application (Static)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="portal-container">
+        
+        <!-- Header -->
+
+        <header class="portal-header">
+            <h1>
+                <span>SMIT</span> Student Portal
+            </h1>
+            <p>Application, ID Card, and Results Management</p>
+        </header>
+
+        <!-- Hidden Radio Inputs for Tab Control -->
+
+        <input type="radio" id="tab-1" name="tabs" class="tab-input" checked>
+        <input type="radio" id="tab-2" name="tabs" class="tab-input">
+        <input type="radio" id="tab-3" name="tabs" class="tab-input">
+
+        <!-- Navigation Tabs (Labels linked to radio buttons) -->
+
+        <nav class="tabs">
+            <label for="tab-1" class="tab-label">Application Form</label>
+            <label for="tab-2" class="tab-label">Student ID Card</label>
+            <label for="tab-3" class="tab-label">Result Checker</label>
+        </nav>
+
+        <!-- Content Container -->
+         
+        <main class="tab-content-container">
+            
+            <!-- 1. Application Form View -->
+
+            <div id="form-view" class="tab-view">
+                <form action="#" method="POST" class="space-y-6">
+
+                <!-- 1. Personal Information Section -->
+                    
+                    <div class="section-title">1. Personal Information</div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherName">Father's Name</label>
+                            <input type="text" id="fatherName" name="fatherName" required placeholder="Enter father's name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="example@domain.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Mobile Number</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="e.g., 03XX-XXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="cnic">CNIC / B-Form Number</label>
+                            <input type="text" id="cnic" name="cnic" required placeholder="XXXXX-XXXXXXX-X">
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="maritalStatus">Marital Status</label>
+                            <div class="select-wrapper">
+                                <select id="maritalStatus" name="maritalStatus" required>
+                                    <option value="" disabled selected>Select Status</option>
+                                    <option value="single">Single</option>
+                                    <option value="married">Married</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Gender</label>
+                            <div class="radio-group">
+                                <label for="male">
+                                <input type="radio" id="male" name="gender" value="male" required>
+                                    Male
+                                </label>
+                                <label for="female">
+                                <input type="radio" id="female" name="gender" value="female">
+                                    Female
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="address">Full Residential Address</label>
+                            <textarea id="address" name="address" required placeholder="House/Flat No., Street/Area, City"></textarea>
+                        </div>
+                    </div>
+                
+                <!-- 2. Educational Background Section -->
+
+                    <div class="section-title">2. Educational Background</div>
+                
+                    <div class="form-group">
+                            <label for="qualification">Highest Qualification</label>
+                                <div class="select-wrapper">
+                                <select id="qualification" name="qualification" required>
+                                    <option value="" disabled selected>Select Qualification</option>
+                                    <option value="matric">Matric / O-Levels</option>
+                                    <option value="intermediate">Intermediate / A-Levels</option>
+                                    <option value="bachelors">Bachelors (BS/BA/BSc)</option>
+                                    <option value="masters">Masters or Higher</option>
+                                </select>
+                                </div>
+                    </div>
+                
+                    <div class="form-group">
+                            <label for="major">Major Subject / Field</label>
+                            <input type="text" id="major" name="major" required placeholder="e.g., Computer Science, Commerce, Arts">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gpa">Current GPA / Percentage</label>
+                        <input type="text" id="gpa" name="gpa" required placeholder="e.g., 3.5/4.0 or 75%">
+                    </div>
+                
+                    <div class="form-group">
+                            <label for="passingYear">Year of Completion</label>
+                            <input type="number" id="passingYear" name="passingYear" required placeholder="e.g., 2023">
+                    </div>
+    
+                    <div class="form-group">
+                            <label for="institute">Institute Name</label>
+                            <input type="text" id="institute" name="institute" required placeholder="e.g., Karachi University">
+                    </div>
+
+                <!-- 3. Professional Status Section -->
+
+                    <div class="section-title">3. Professional Status</div>
+
+                    <div class="form-group full-width">
+                        <label for="employmentStatus">Current Employment Status</label>
+                            <div class="select-wrapper">
+                                <select id="employmentStatus" name="employmentStatus" required>
+                                    <option value="" disabled selected>Select Employment Status</option>
+                                    <option value="student">Student / Fresh Graduate</option>
+                                    <option value="employed">Currently Employed</option>
+                                    <option value="unemployed">Unemployed</option>
+                                    <option value="freelancer">Freelancer</option>
+                                </select>
+                            </div>
+
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jobTitle">Current Job Title / Role (If Employed)</label>
+                        <input type="text" id="jobTitle" name="jobTitle" placeholder="e.g., Sales Manager, Intern Developer">
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label for="expectedSalary">Expected Monthly Salary After Training (PKR)</label>
+                        <div class="select-wrapper">
+                            <select id="expectedSalary" name="expectedSalary" required>
+                                <option value="" disabled selected>Select Expected Range</option>
+                                <option value="50k-80k">50,000 - 80,000</option>
+                                <option value="80k-120k">80,000 - 120,000</option>
+                                <option value="120k+">120,000+</option>
+                            </select>
+                        </div>
+                    </div>
+                
+                <!-- 4. Course Selection Section -->
+
+                    <div class="section-title">4. Course and Center Selection</div>
+                    
+                    <div class="form-grid thirds">
+                        <div class="form-group">
+                            <label for="course">Desired Course</label>
+                            <select id="course" name="course" required>
+                                <option value="" disabled selected>Select a Course</option>
+                                <option value="WebDev">Web & Mobile App Development</option>
+                                <option value="AIML">Artificial Intelligence & ML</option>
+                                <option value="CCNA">CCNA Networking</option>
+                                <option value="Graphics">Graphic Design</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <select id="city" name="city" required>
+                                <option value="" disabled selected>Select City</option>
+                                <option value="Karachi">Karachi</option>
+                                <option value="Islamabad">Islamabad</option>
+                                <option value="Lahore">Lahore</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="center">Preferred Center</label>
+                            <select id="center" name="center" required>
+                                <option value="" disabled selected>Select Center</option>
+                                <option value="BHBD">Bahadurabad (KHI)</option>
+                                <option value="NorthN">North Nazimabad (KHI)</option>
+                                <option value="F8">F-8 Markaz (ISB)</option>
+                            </select>
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Preferred Batch Timing</label>
+                        <div class="radio-group">
+                            <label for="batch_morning">
+                                <input type="radio" id="batch_morning" name="batchTiming" value="morning" required>
+                                Morning (9:00 AM - 1:00 PM)
+                            </label>
+                            <label for="batch_evening">
+                                <input type="radio" id="batch_evening" name="batchTiming" value="evening">
+                                Evening (2:00 PM - 6:00 PM)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="courseReason">Primary Reason for Choosing This Course</label>
+                        <div class="select-wrapper">
+                            <select id="courseReason" name="courseReason" required>
+                                <option value="" disabled selected>Select Reason</option>
+                                <option value="career_change">Career Change / Transition</option>
+                                <option value="skill_upgrade">Skill Upgrade / Certification</option>
+                                <option value="passion">Personal Interest / Passion</option>
+                                <option value="job_demand">High Job Market Demand</option>
+                                <option value="other_reason">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                
+                <!-- 5. Emergency Contact Section -->
+                    
+                    <div class="section-title">5. Emergency Contact Details</div>
+
+                    <div class="form-group">
+                    <label for="eName">Emergency Contact Name</label>
+                    <input type="text" id="eName" name="eName" required placeholder="Name of relative/friend">
+                    </div>
+
+                    <div class="form-group">
+                    <label for="eRelationship">Relationship</label>
+                    <input type="text" id="eRelationship" name="eRelationship" required placeholder="e.g., Mother, Brother, Friend">
+                    </div>
+
+                    <div class="form-group full-width">
+                    <label for="ePhone">Emergency Mobile Number</label>
+                    <input type="tel" id="ePhone" name="ePhone" required placeholder="e.g., 03XX-XXXXXXX" pattern="[0-9]{4}-[0-9]{7}">
+                    </div>
+
+                <!-- 6. Socio-Economic Information Section -->
+                    
+                    <div class="section-title">6. Socio-Economic Information</div>
+                    
+                    <div class="form-group triple-column">
+                    <label for="income">Family Monthly Income (PKR)</label>
+                        <div class="select-wrapper">
+                        <select id="income" name="income" required>
+                            <option value="" disabled selected>Select Income Range</option>
+                            <option value="below20k">Below 20,000</option>
+                            <option value="20k-40k">20,000 - 40,000</option>
+                            <option value="40k-60k">40,000 - 60,000</option>
+                            <option value="above60k">Above 60,000</option>
+                        </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group triple-column">
+                    <label for="dependents">Total Dependents</label>
+                    <input type="number" id="dependents" name="dependents" min="1" required placeholder="Number of family members">
+                    </div>
+                
+                    <div class="form-group triple-column">
+                        <label>Applying for Financial Aid?</label>
+                        <div class="radio-group">
+                            <label for="aid_yes">
+                                <input type="radio" id="aid_yes" name="financialAid" value="yes" required>
+                                    Yes
+                            </label>
+                            <label for="aid_no">
+                                <input type="radio" id="aid_no" name="financialAid" value="no">
+                                    No
+                            </label>
+                        </div>
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label>Do you have a physical disability?</label>
+                        <div class="radio-group">
+                            <label for="disability_yes">
+                                <input type="radio" id="disability_yes" name="disabilityStatus" value="yes" required>
+                                Yes (Please specify below)
+                            </label>
+                            <label for="disability_no">
+                                <input type="radio" id="disability_no" name="disabilityStatus" value="no">
+                                No
+                            </label>
+                        </div>
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label for="disabilityDetails">
+                            If Yes, please specify the nature of your disability and any required accommodations.
+                        </label>
+                        <textarea id="disabilityDetails" name="disabilityDetails" placeholder="Specify disability details and accommodation needs..."></textarea>
+                    </div>
+                
+                <!-- 7. Source of Information -->
+                    
+                    <div class="section-title">7. How did you hear about us?</div>
+                
+                    <div class="form-group full-width">
+                        <label for="source">Source of Information</label>
+                        <div class="select-wrapper">
+                            <select id="source" name="source" required>
+                                <option value="" disabled selected>Select where you heard about Saylani</option>
+                                <option value="social_media">Social Media (Facebook, YouTube, etc.)</option>
+                                <option value="friend_family">Friend / Family</option>
+                                <option value="smit_website">SMIT Website / Blog</option>
+                                <option value="newspaper">Newspaper / Billboard</option>
+                                <option value="saylani_trust">Saylani Welfare Trust Project</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                
+                <!-- 8. Required Documents Checklist -->
+                    
+                    <div class="section-title">8. Required Documents Checklist</div>
+
+                    <div class="form-group full-width">
+                        <label>Please ensure you have soft copies of the following documents ready for submission:</label>
+                        <ul class="document-list">
+                            <li>Original CNIC / B-Form (Applicant)</li>
+                            <li>Original CNIC (Father/Guardian)</li>
+                            <li>Latest Educational Transcript / Degree</li>
+                            <li>Two recent Passport Size Photographs</li>
+                        </ul>
+                    </div>
+
+                <!-- 9. Technical Readiness Assessment -->
+                    
+                    <div class="section-title">9. Technical Readiness Assessment</div>
+
+                    <div class="form-group">
+                        <label>Do you have a personal laptop/desktop computer available for course work?</label>
+                        <div class="radio-group">
+                            <label for="laptop_yes">
+                                <input type="radio" id="laptop_yes" name="hasLaptop" value="yes" required>
+                                Yes
+                            </label>
+                            <label for="laptop_no">
+                                <input type="radio" id="laptop_no" name="hasLaptop" value="no">
+                                No
+                            </label>
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Do you have reliable internet access at home?</label>
+                        <div class="radio-group">
+                            <label for="internet_yes">
+                                <input type="radio" id="internet_yes" name="hasInternet" value="yes" required>
+                                Yes
+                            </label>
+                            <label for="internet_no">
+                                <input type="radio" id="internet_no" name="hasInternet" value="no">
+                                No
+                            </label>
+                        </div>
+                    </div>
+                
+                <!-- 10. Document Uploads -->
+                    
+                    <div class="section-title">10. Document Uploads</div>
+                
+                    <div class="form-group">
+                        <label for="uploadCnic">Upload Applicant CNIC / B-Form (PDF/JPG)</label>
+                        <input type="file" id="uploadCnic" name="uploadCnic" accept=".pdf, .jpg, .jpeg, .png" required>
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="uploadFatherCnic">Upload Father/Guardian CNIC (PDF/JPG)</label>
+                        <input type="file" id="uploadFatherCnic" name="uploadFatherCnic" accept=".pdf, .jpg, .jpeg, .png" required>
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="uploadTranscript">Upload Latest Transcript/Degree (PDF)</label>
+                        <input type="file" id="uploadTranscript" name="uploadTranscript" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="uploadPhoto">Upload Passport Size Photo (JPG/PNG)</label>
+                        <input type="file" id="uploadPhoto" name="uploadPhoto" accept=".jpg, .jpeg, .png" required>
+                    </div>
+
+                <!-- 11. Candidate Aptitude & Motivation -->
+                    
+                    <div class="section-title">11. Candidate Aptitude & Motivation</div>
+
+                    <div class="form-group full-width">
+                        <label for="motivationEssay">Statement of Purpose (Max 150 words)</label>
+                        <textarea id="motivationEssay" name="motivationEssay" required placeholder="Describe your background, why you want to join this specific course, and how it aligns with your future career goals."></textarea>
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label for="careerGoal">What is your long-term career goal (e.g., Senior Developer, Data Scientist, Entrepreneur)?</label>
+                        <input type="text" id="careerGoal" name="careerGoal" required placeholder="State your professional ambition">
+                    </div>
+
+
+                <!-- 12. Entry Test Information -->
+                    
+                    <div class="section-title">12. Entry Test Information</div>
+                
+                    <div class="form-group full-width">
+                        <label>Test Schedule and Instructions</label>
+                        <div class="info-block">
+                            <p style="font-weight: 600; margin-bottom: 5px;">Test Date & Venue:</p>
+                            <p style="margin-bottom: 10px;">The entry test will be conducted **7 days after the submission** of your application. You will receive an SMS and email with your exact timing, seat number, and venue details.</p>
+                        
+                            <p style="font-weight: 600; margin-bottom: 5px;">Syllabus for Written Exam:</p>
+                            <ul>
+                                <li>Basic English Grammar and Comprehension.</li>
+                                <li>Fundamental Mathematics (Algebra, Ratios, Percentages).</li>
+                                <li>Basic Computer Science Concepts (for IT-related courses).</li>
+                            </ul>
+                            <span class="info-note">Note: Please bring your Original CNIC/B-Form to the test center for verification. Mobile phones and electronic devices are strictly prohibited.</span>
+                        </div>
+                    </div>
+                
+                
+                <!-- 13. Interview Process Information -->
+                    
+                    <div class="section-title">13. Interview Process Information</div>
+                
+                    <div class="form-group full-width">
+                        <label>Important Notes for Shortlisted Candidates</label>
+                        <div class="info-block" style="background-color: #f7e6ff; border-color: #d8b4fe;">
+                            <p style="font-weight: 600; margin-bottom: 5px; color: #7c3aed;">Interview Stage:</p>
+                            <p style="margin-bottom: 10px;">Candidates who clear the written entry test will be called for a final, mandatory interview for psychological and aptitude assessment. This will be an in-person interview at your selected center.</p>
+                        
+                            <p style="font-weight: 600; margin-bottom: 5px;">What to Prepare:</p>
+                            <ul>
+                                <li>Be ready to discuss your Statement of Purpose (Section 11).</li>
+                                <li>Demonstrate clear motivation and commitment.</li>
+                                <li>Bring original copies of all uploaded documents.</li>
+                            </ul>
+                            <span class="info-note" style="color: #9333ea;">You will be notified of your interview date (if shortlisted) 3 days after the entry test results are announced.</span>
+                        </div>
+                    </div>
+                
+                
+                <!-- 14. Commitment and Availability -->
+                    
+                    <div class="section-title">14. Commitment and Availability</div>
+                
+                    <div class="form-group full-width">
+                        <label>Do you confirm your availability to attend the course on-site (or online) **6 days a week** for the full duration of the program?</label>
+                        <div class="radio-group">
+                            <label for="available_yes">
+                                <input type="radio" id="available_yes" name="isAvailable" value="yes" required>
+                                Yes, I am fully available.
+                            </label>
+                            <label for="available_no">
+                                <input type="radio" id="available_no" name="isAvailable" value="no">
+                                 No, I have conflicts.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Are you committed to completing the entire 4-6 month course and taking the final exam, realizing the value of this free training?</label>
+                        <div class="radio-group">
+                            <label for="committed_yes">
+                                <input type="radio" id="committed_yes" name="isCommitted" value="yes" required>
+                                Yes, I commit to completing the program.
+                            </label>
+                            <label for="committed_no">
+                                <input type="radio" id="committed_no" name="isCommitted" value="no">
+                                No (If selecting 'No', please re-evaluate application)
+                            </label>
+                        </div>
+                        <span class="commitment-note">Selecting 'No' to the commitment will significantly reduce the chance of selection.</span>
+                    </div>
+                
+                
+                <!-- 15. Scheduling and Logistics -->
+                    
+                    <div class="section-title">15. Scheduling and Logistics</div>
+                
+                    <div class="form-group">
+                        <label for="preferredTiming">Preferred Class Timing (Select One)</label>
+                        <div class="select-wrapper">
+                            <select id="preferredTiming" name="preferredTiming" required>
+                                <option value="" disabled selected>Select Preferred Time</option>
+                                <option value="morning">Morning Batch (e.g., 9:00 AM - 1:00 PM)</option>
+                                <option value="afternoon">Afternoon Batch (e.g., 1:00 PM - 5:00 PM)</option>
+                                <option value="evening">Evening Batch (e.g., 5:00 PM - 9:00 PM)</option>
+                                <option value="any">Flexible (Any Batch)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Do you have any recurring weekly conflicts (e.g., university classes) that restrict your timing?</label>
+                        <div class="radio-group">
+                            <label for="conflict_yes">
+                                <input type="radio" id="conflict_yes" name="hasConflict" value="yes" required>
+                                Yes
+                            </label>
+                            <label for="conflict_no">
+                                <input type="radio" id="conflict_no" name="hasConflict" value="no">
+                                No
+                            </label>
+                        </div>
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label for="conflictDetails">If Yes, please specify the day(s) and time(s) of conflict:</label>
+                        <input type="text" id="conflictDetails" name="conflictDetails" placeholder="e.g., Monday 10 AM - 12 PM, Wednesday 2 PM - 4 PM">
+                    </div>
+                
+                
+                <!-- 16. Data Privacy and Consent -->
+                    
+                    <div class="section-title">16. Data Privacy and Consent</div>
+                
+                    <div class="form-group full-width">
+                        <div class="consent-text">
+                            I authorize Saylani to collect, process, and store the provided personal, educational, and socio-economic data solely for the purposes of application assessment, enrollment, program monitoring, and post-program employment tracking (as agreed in Section 18). My data will not be shared with unauthorized third parties.
+                        </div>
+                        <div class="checkbox-group">
+                            <label for="dataConsent">
+                                <input type="checkbox" id="dataConsent" name="dataConsent" required>
+                                I confirm and consent to the use of my data as described above.
+                            </label>
+                        </div>
+                    </div>
+
+
+                <!-- 17. Previous IT Exposure & Skills -->
+                    
+                    <div class="section-title">17. Previous IT Exposure & Skills</div>
+
+                    <div class="form-group full-width">
+                        <label>Have you taken any relevant free or paid online courses (e.g., Coursera, Udemy, YouTube tutorials) in IT/Programming?</label>
+                        <div class="radio-group">
+                            <label for="online_courses_yes">
+                                <input type="radio" id="online_courses_yes" name="onlineCourses" value="yes" required>
+                                Yes, multiple
+                            </label>
+                            <label for="online_courses_some">
+                                <input type="radio" id="online_courses_some" name="onlineCourses" value="some">
+                                Some / A single one
+                            </label>
+                            <label for="online_courses_no">
+                                <input type="radio" id="online_courses_no" name="onlineCourses" value="no">
+                                No, none
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="codingHours">Average Hours Spent Coding/Learning Per Week</label>
+                        <input type="number" id="codingHours" name="codingHours" min="0" required placeholder="e.g., 5, 10, 20">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Do you have experience with Version Control (e.g., Git/GitHub)?</label>
+                        <div class="radio-group">
+                            <label for="git_yes">
+                                <input type="radio" id="git_yes" name="gitExperience" value="yes" required>
+                                Yes, I use it regularly
+                            </label>
+                            <label for="git_some">
+                                <input type="radio" id="git_some" name="gitExperience" value="some">
+                                Familiar with basic commands
+                            </label>
+                            <label for="git_no">
+                                <input type="radio" id="git_no" name="gitExperience" value="no">
+                                No experience
+                            </label>
+                        </div>
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label>Familiarity with Programming Languages (Check all that apply):</label>
+                        <div class="checkbox-group skills-group">
+                            <label for="skill_html">
+                                <input type="checkbox" id="skill_html" name="skills" value="html">
+                                HTML/CSS
+                            </label>
+                            <label for="skill_js">
+                                <input type="checkbox" id="skill_js" name="skills" value="js">
+                                JavaScript
+                            </label>
+                            <label for="skill_python">
+                                <input type="checkbox" id="skill_python" name="skills" value="python">
+                                Python
+                            </label>
+                            <label for="skill_cpp">
+                                <input type="checkbox" id="skill_cpp" name="skills" value="cpp">
+                                C/C++
+                            </label>
+                            <label for="skill_none">
+                                <input type="checkbox" id="skill_none" name="skills" value="none">
+                                None
+                            </label>
+                        </div>
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label>Have you ever built a functional website, mobile app, or written a non-trivial program?</label>
+                        <div class="radio-group">
+                            <label for="built_app_yes">
+                                <input type="radio" id="built_app_yes" name="builtApp" value="yes" required>
+                                Yes
+                            </label>
+                            <label for="built_app_no">
+                                <input type="radio" id="built_app_no" name="builtApp" value="no">
+                                No
+                            </label>
+                        </div>
+                    </div>
+
+                <!-- 18. Post-Program Expectations & Agreement -->
+                    
+                    <div class="section-title">18. Post-Program Expectations & Agreement</div>
+                
+                    <div class="form-group full-width">
+                        <label>I understand that Saylani provides job support, but **does not guarantee** employment after course completion.</label>
+                        <div class="radio-group">
+                            <label for="placement_agree">
+                                <input type="radio" id="placement_agree" name="placementAgreement" value="agree" required>
+                                I Agree and Understand
+                            </label>
+                            <label for="placement_disagree">
+                                <input type="radio" id="placement_disagree" name="placementAgreement" value="disagree">
+                                I Disagree
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>I agree to allow Saylani to follow up with me regarding my employment status and career progression for up to **12 months** after I complete the training.</label>
+                        <div class="radio-group">
+                            <label for="followup_yes">
+                                <input type="radio" id="followup_yes" name="followupConsent" value="yes" required>
+                                Yes, I consent to follow-up
+                            </label>
+                            <label for="followup_no">
+                                <input type="radio" id="followup_no" name="followupConsent" value="no">
+                                No
+                            </label>
+                    </div>
+                    </div>
+                
+                <!-- 19. Self-Assessment & Rating -->
+                    
+                    <div class="section-title">19. Self-Assessment & Rating</div>
+                
+                    <div class="form-group full-width">
+                    <label class="rating-description">Please rate your current skill level (1 = Beginner, 5 = Highly Proficient).</label>
+                        
+                    <div class="rating-label">
+                            <span>Logical & Problem-Solving Skills</span>
+                            <div class="rating-scale">
+                                <input type="radio" id="logic_1" name="logicRating" value="1" required><label for="logic_1">1</label>
+                                <input type="radio" id="logic_2" name="logicRating" value="2"><label for="logic_2">2</label>
+                                <input type="radio" id="logic_3" name="logicRating" value="3"><label for="logic_3">3</label>
+                                <input type="radio" id="logic_4" name="logicRating" value="4"><label for="logic_4">4</label>
+                                <input type="radio" id="logic_5" name="logicRating" value="5"><label for="logic_5">5</label>
+                            </div>
+                    </div>
+                    <label class="rating-description">1: Struggle with basic puzzles. 5: Excel at complex problem analysis.</label>
+                        
+                    <div class="rating-label">
+                            <span>Basic Math & Quantitative Skills</span>
+                            <div class="rating-scale">
+                                <input type="radio" id="math_1" name="mathRating" value="1" required><label for="math_1">1</label>
+                                <input type="radio" id="math_2" name="mathRating" value="2"><label for="math_2">2</label>
+                                <input type="radio" id="math_3" name="mathRating" value="3"><label for="math_3">3</label>
+                                <input type="radio" id="math_4" name="mathRating" value="4"><label for="math_4">4</label>
+                                <input type="radio" id="math_5" name="mathRating" value="5"><label for="math_5">5</label>
+                            </div>
+                    </div>
+                    <label class="rating-description">1: Requires calculator for simple tasks. 5: Comfortable with algebra and percentages.</label>
+                        
+                    <div class="rating-label">
+                            <span>Computer/OS Literacy (Windows/Linux/MacOS)</span>
+                            <div class="rating-scale">
+                                <input type="radio" id="os_1" name="osRating" value="1" required><label for="os_1">1</label>
+                                <input type="radio" id="os_2" name="osRating" value="2"><label for="os_2">2</label>
+                                <input type="radio" id="os_3" name="osRating" value="3"><label for="os_3">3</label>
+                                <input type="radio" id="os_4" name="osRating" value="4"><label for="os_4">4</label>
+                                <input type="radio" id="os_5" name="osRating" value="5"><label for="os_5">5</label>
+                            </div>
+                    </div>
+                    <label class="rating-description">1: Can only use a browser. 5: Can troubleshoot, manage files, and install software efficiently.</label>
+                    
+                    <div class="rating-label">
+                        <span>Typing Speed & Efficiency</span>
+                        <div class="rating-scale">
+                            <input type="radio" id="typing_1" name="typingRating" value="1" required><label for="typing_1">1</label>
+                            <input type="radio" id="typing_2" name="typingRating" value="2"><label for="typing_2">2</label>
+                            <input type="radio" id="typing_3" name="typingRating" value="3"><label for="typing_3">3</label>
+                            <input type="radio" id="typing_4" name="typingRating" value="4"><label for="typing_4">4</label>
+                            <input type="radio" id="typing_5" name="typingRating" value="5"><label for="typing_5">5</label>
+                        </div>
+                    </div>
+                    <label class="rating-description">1: Two-finger typing. 5: Fast touch typist (50+ WPM).</label>
+                    </div>
+                
+                
+                <!-- 20. Attendance and Conduct Policy Acknowledgement -->
+                    
+                    <div class="section-title">20. Attendance and Conduct Policy Acknowledgement</div>
+                
+                    <div class="form-group full-width">
+                        <div class="policy-block">
+                            I acknowledge and agree to adhere to the following core policies:
+                            <ul style="margin-top: 10px; padding-left: 15px; list-style-type: square;">
+                                <li>**Mandatory Attendance:** I must maintain a minimum of **80% attendance**. Falling below this threshold may lead to immediate expulsion without certificate.</li>
+                                <li>**Punctuality:** I must arrive on time for all sessions. Latecomers may be marked absent.</li>
+                                <li>**Code of Conduct:** I commit to demonstrating **professionalism, respect**, and integrity towards instructors, staff, and fellow students at all times.</li>
+                                <li>**Expulsion:** I understand that SMIT reserves the right to terminate my enrollment for persistent absence, disruptive behavior, or academic dishonesty.</li>
+                            </ul>
+                        </div>
+                        <div class="checkbox-group">
+                            <label for="policyConsent">
+                                <input type="checkbox" id="policyConsent" name="policyConsent" required>
+                                I have read, understand, and agree to the Attendance and Conduct Policies.
+                            </label>
+                        </div>
+                    </div>
+                
+                <!-- 21. Applicant Undertaking -->
+                    
+                    <div class="section-title">21. Applicant Undertaking</div>
+                 
+                    <div class="declaration-box">
+                        I hereby declare that the information provided is true and correct. I understand that admission is subject to clearing the entry test and interview.
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input id="declaration_check" name="declaration_check" type="checkbox" required>
+                        <label for="declaration_check">I confirm and agree to the above declaration.</label>
+                    </div> 
+                
+                <!-- 22. Security Verification -->
+                    
+                    <div class="section-title">22. Security Verification</div>
+                    
+                    <div class="form-group full-width">
+                        <label style="display: none;">Security Check</label>
+                        
+                        <!-- Mock reCAPTCHA Box -->
+                        <div class="recaptcha-mock-container">
+                            <div class="checkbox-group">
+                                <label for="recaptchaCheck" style="margin-right: 0; font-size: 1rem; font-weight: 600;">
+                                    <input type="checkbox" id="recaptchaCheck" name="recaptchaCheck" required>
+                                    I'm not a robot
+                                </label>
+                            </div>
+                            
+                            <!-- Mock reCAPTCHA icon box for visual authenticity -->
+                             <div class="recaptcha-icon-box">
+                                &#x21BA;
+                            </div>
+                        </div>
+                    </div>
+                
+                <!-- 23. Final Submission & Registration -->
+
+                    <button type="submit" class="submit-button">
+                        Submit Application
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- 2. Student ID Card View (Static Mockup) -->
+            <div id="idcard-view" class="tab-view">
+                <h2>Student ID Card (Mockup)</h2>
+                
+                <div class="id-card-mock">
+                    <div class="id-card-header">
+                        <h3>SMIT</h3>
+                        <span>Student Identity Card</span>
+                    </div>
+                    
+                    <div class="id-card-body">
+                        <div class="id-card-photo">Photo Placeholder</div>
+                        <div class="id-card-details">
+                            <p style="font-size: 16px; font-weight: bold; margin-top: 0;">Ali Ahmed Khan</p>
+                            <p>Roll No: <strong>SMIT-KHI-2025-0042</strong></p>
+                            <p>Course: <strong>Web & Mobile App Dev</strong></p>
+                            <p>Center: <strong>Bahadurabad (KHI)</strong></p>
+                            <p style="font-size: 11px; color: #718096; margin-top: 10px;">Valid: Sep 2025 - Mar 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="submit-button" style="width: auto; padding: 10px 30px; background-color: #63b3ed;">
+                        Download ID Card (Static Mock)
+                    </button>
+                    <p style="color: #f6ad55; font-size: 14px; margin-top: 10px;">
+                        Note: This content is static as it cannot be dynamically generated from the form without JavaScript.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. Result Checker View (Static Mockup) -->
+            <div id="results-view" class="tab-view">
+                <h2>Check Exam Results</h2>
+
+                <div class="result-info">
+                    <p style="font-weight: bold;">Note:</p>
+                    <p style="font-size: 14px;">This is a static representation of the result checker functionality. A real checker requires server-side logic and JavaScript to look up the status.</p>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <input type="text" placeholder="Enter Roll Number (e.g., KHI-2025)" style="flex-grow: 1;">
+                    <button class="submit-button" style="width: auto; padding: 10px 30px; background-color: #4299e1;">
+                        Check Result (Static)
+                    </button>
+                </div>
+
+                <div class="result-mockup">
+                    <p>🎉 Result Status: **PASS**</p>
+                    <small>Roll No: KHI-2025 | Batch: Fall 2025 | Grade: A</small>
+                    <small style="color: #2d3748;">(The lookup feature is currently static and will always show this mock result.)</small>
+                </div>
+            </div>
+
+        </main>
+    
+    </div>
+
+</body>
+</html>

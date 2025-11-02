@@ -1,0 +1,268 @@
+        /* --- GLOBAL STYLES --- */
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8; /* Light gray background */
+        }
+
+        .portal-container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 8px solid #38a169; /* Saylani Green */
+            overflow: hidden;
+        }
+
+        /* --- HEADER STYLES --- */
+
+        .portal-header {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .portal-header h1 {
+            color: #2d3748; /* Dark text */
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .portal-header h1 span {
+            color: #38a169; /* Saylani Green */
+        }
+
+        .portal-header p {
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        /* --- CSS TAB IMPLEMENTATION --- */
+
+        .tabs {
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+        }
+
+        .tab-input {
+            display: none; /* Hide the actual radio buttons */
+        }
+
+        .tab-label {
+            padding: 12px 24px;
+            cursor: pointer;
+            color: #718096;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: color 0.15s, border-bottom 0.15s;
+        }
+
+        .tab-label:hover {
+            color: #2d3748;
+        }
+
+        /* Logic to show active tab style and corresponding content */
+
+        .tab-input:checked + .tab-label {
+            color: #38a169;
+            border-bottom: 2px solid #38a169;
+        }
+
+        .tab-content-container {
+            padding: 20px 32px;
+        }
+
+        .tab-view {
+            display: none; /* Hide all content views by default */
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* CSS Selectors to show the specific view when its radio button is checked */
+
+        #tab-1:checked ~ .tab-content-container #form-view { display: block; }
+        #tab-2:checked ~ .tab-content-container #idcard-view { display: block; }
+        #tab-3:checked ~ .tab-content-container #results-view { display: block; }
+
+        /* --- FORM STYLES --- */
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3748;
+            border-bottom: 2px solid #38a169;
+            padding-bottom: 4px;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-grid.thirds {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.15s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #38a169;
+            outline: none;
+        }
+
+        .declaration-box {
+            padding: 16px;
+            background-color: #fffff0;
+            border-left: 4px solid #f6ad55;
+            color: #975a16;
+            border-radius: 6px;
+        }
+        /* Checkbox specific styles (for declaration and skills) */
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 16px;
+        }
+        .checkbox-group input {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #38a169;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: background-color 0.15s;
+            box-shadow: 0 4px 10px rgba(56, 161, 105, 0.4);
+        }
+
+        .submit-button:hover {
+            background-color: #2f855a;
+            transform: translateY(-1px);
+        }
+
+        /* --- ID CARD STYLES (STATIC MOCK) --- */
+
+        .id-card-mock {
+            max-width: 350px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f7f7f7;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .id-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #38a169;
+            margin-bottom: 12px;
+        }
+        .id-card-header h3 {
+            color: #38a169;
+            font-size: 20px;
+            margin: 0;
+        }
+        .id-card-header span {
+            font-size: 12px;
+            color: #2d3748;
+        }
+
+        .id-card-body {
+            display: flex;
+            gap: 15px;
+        }
+
+        .id-card-photo {
+            width: 80px;
+            height: 100px;
+            background-color: #e2e8f0;
+            border: 1px dashed #a0aec0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #718096;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .id-card-details p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+        .id-card-details strong {
+            color: #2d3748;
+        }
+
+        /* --- RESULT STYLES (STATIC MOCK) --- */
+
+        .result-info {
+            background-color: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 15px;
+            color: #2b6cb0;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .result-mockup {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid #38a169;
+            background-color: #f0fff4;
+            color: #2f855a;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .result-mockup small {
+            display: block;
+            margin-top: 10px;
+            font-weight: normal;
+            color: #4a5568;
+            font-size: 14px;
+        }
